@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number System Converter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+           
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: rose ;
+            padding: 25px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+            color: #444;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 8px 0;
+            width: 90%;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #5563DE;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 95%;
+            margin-top: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease;
+        }
+
+            button:hover {
+                background: #3a48a1;
+            }
+
+        .result {
+            margin-top: 20px;
+            text-align: left;
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Number System Converter</h2>
+
+        <label>Enter a number:</label>
+        <input type="text" id="numberInput" placeholder="Example: 1010 or 15">
+
+        <label>Select base:</label>
+        <select id="baseSelect">
+            <option value="10">Decimal</option>
+            <option value="2">Binary</option>
+            <option value="8">Octal</option>
+            <option value="16">Hexadecimal</option>
+        </select>
+
+        <button onclick="convertNumber()">Convert</button>
+
+        <div class="result" id="resultBox"></div>
+    </div>
+
+    <script>
+        function convertNumber() {
+            var numStr = document.getElementById("numberInput").value;
+            var base = document.getElementById("baseSelect").value;
+
+            if (numStr === "") {
+                document.getElementById("resultBox").innerHTML = "⚠ Please enter a number.";
+                return;
+            }
+
+            var decimal = parseInt(numStr, base);
+
+            if (isNaN(decimal)) {
+                document.getElementById("resultBox").innerHTML = "⚠ Invalid number.";
+                return;
+            }
+
+            var results = "";
+            results += "Decimal: " + decimal + "<br>";
+            results += "Binary: " + decimal.toString(2) + "<br>";
+            results += "Octal: " + decimal.toString(8) + "<br>";
+            results += "Hexadecimal: " + decimal.toString(16).toUpperCase();
+
+            document.getElementById("resultBox").innerHTML = results;
+        }
+    </script>
+
+</body>
+</html>
